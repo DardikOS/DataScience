@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פתיחת מסעדה באירופה – המלצה מבוססת נתונים (DDD) | EMBA</title>
+    
+    <!-- Google Fonts: Heebo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Tailwind Config for Custom Colors & Font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        azulejo: {
+                            600: '#1D4ED8',
+                            500: '#0284C7',
+                            100: '#E0F2FE',
+                            50: '#F0F9FF',
+                        },
+                        terracotta: {
+                            600: '#EA580C',
+                            500: '#D97706',
+                            100: '#FFEDD5',
+                            50: '#FFF7ED',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* Slide transition styles */
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-24px);
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0);
+            z-index: 10;
+        }
+
+        /* Subtle Azulejo geometric pattern for Slide 1 */
+        .azulejo-pattern {
+            background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(217, 119, 6, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Custom subtle scrollbar for smaller screens */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.4);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col bg-slate-50 text-slate-900">
+
+    <!-- Top Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-200 z-50 shrink-0">
+        <div id="progressBar" class="h-full bg-gradient-to-l from-azulejo-600 via-azulejo-500 to-terracotta-500 transition-all duration-300" style="width: 10%;"></div>
+    </div>
+
+    <!-- Main Presentation Stage -->
+    <main id="stage" class="flex-1 relative w-full overflow-hidden">
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 1: TITLE & EXECUTIVE SUMMARY (BLUF)                 -->
+        <!-- ========================================================= -->
+        <section class="slide active bg-navy-900 text-white azulejo-pattern flex flex-col justify-between p-6 md:p-12 lg:p-16" data-title="שער ושורה תחתונה">
+            <!-- Top Metadata Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-700/60 pb-4">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-azulejo-600/30 border border-azulejo-500/40 text-azulejo-100 text-xs md:text-sm font-semibold tracking-wide">
+                        אוניברסיטת תל אביב · פקולטת קולר לניהול (EMBA)
+                    </span>
+                    <span class="hidden sm:inline-block text-slate-400 text-sm">מדע הנתונים למנהל עסקים · ד"ר שחר רייכמן</span>
+                </div>
+                <div class="text-slate-400 text-sm font-medium">מטלה קבוצתית 1 (DDD) · דצמבר 2026</div>
+            </div>
+
+            <!-- Center Hero Content -->
+            <div class="my-auto py-6 max-w-6xl mx-auto w-full">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta-600/20 border border-terracotta-500/40 text-terracotta-100 text-sm font-medium mb-5">
+                    <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-pulse"></span>
+                    המלצה עסקית מבוססת נתונים (Data-Driven Decision)
+                </div>
+                
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight mb-4">
+                    פתיחת מסעדה באירופה – <br class="hidden sm:inline">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-l from-sky-400 via-blue-300 to-amber-300">המלצה מבוססת נתונים</span>
+                </h1>
+                
+                <p class="text-slate-300 text-base sm:text-lg lg:text-xl max-w-3xl leading-relaxed mb-8">
+                    ניתוח והצלבה של 4 סוגי מקורות נתונים מאומתים (Eurostat, INE/Banco de Portugal, Tastewise 2026 ו-Michelin 2026) על פני 5 ערי בירה באירופה לזיהוי ההזדמנות העסקית האופטימלית.
+                </p>
+
+                <!-- BLUF 3 Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
+                    <!-- Card 1: Location -->
+                    <div class="bg-slate-800/80 backdrop-blur-sm border border-slate-700 hover:border-sky-500/60 rounded-2xl p-5 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">01 · מיקום (Location)</span>
+                            <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-extrabold text-white mb-1">ליסבון, פורטוגל</div>
+                        <p class="text-slate-300 text-sm">19.27M לינות תיירים · עונתיות בשפל של 12 שנה · יחס מסעדות/סופר <span class="text-amber-400 font-bold">0.73</span></p>
+                    </div>
+
+                    <!-- Card 2: Cuisine -->
+                    <div class="bg-slate-800/80 backdrop-blur-sm border border-slate-700 hover:border-terracotta-500/60 rounded-2xl p-5 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">02 · מטבח (Cuisine)</span>
+                            <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-extrabold text-white mb-1">אסייתי-אטלנטי מאוזן</div>
+                        <p class="text-slate-300 text-sm">Fresh & Balanced Shared Plates · צמיחת בריאות <span class="text-emerald-400 font-bold">+314%</span> ומטבח אסייתי <span class="text-emerald-400 font-bold">+31.5%</span></p>
+                    </div>
+
+                    <!-- Card 3: Pricing -->
+                    <div class="bg-slate-800/80 backdrop-blur-sm border border-slate-700 hover:border-emerald-500/60 rounded-2xl p-5 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">03 · תמחור (Pricing)</span>
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 15.536c-1.171 1.952-3.07 1.952-4.242 0-1.172-1.953-1.172-5.119 0-7.072 1.171-1.952 3.07-1.952 4.242 0M8 10.5h4m-4 3h4m9-1.5a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-extrabold text-white mb-1">Upper-Casual ($$)</div>
+                        <p class="text-slate-300 text-sm">Accessible Gastronomy · <span class="text-white font-bold">€15–18</span> עסקית צהריים · <span class="text-white font-bold">€25–32</span> ארוחת ערב</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Hint -->
+            <div class="flex items-center justify-between text-xs text-slate-400 pt-2">
+                <span>השתמש בחצי המקלדת (← / →) או במקש הרווח לניווט</span>
+                <span>BLUF – Bottom Line Up Front</span>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 2: BUSINESS QUESTION & DECISION TRAPS               -->
+        <!-- ========================================================= -->
+        <section class="slide bg-slate-50 flex flex-col justify-between p-6 md:p-10 lg:p-12" data-title="בעיית ההחלטה ומניעת הטיות">
+            <div class="max-w-6xl mx-auto w-full flex-1 flex flex-col justify-center">
+                <!-- Header -->
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-azulejo-600 bg-azulejo-50 px-3 py-1 rounded-full">שלב 1 · Question Framing & Decision Traps</span>
+                    <h2 class="text-2xl md:text-4xl font-extrabold text-navy-900 mt-2">בעיית ההחלטה ומניעת מלכודות חשיבה</h2>
+                </div>
+
+                <!-- Main Question Callout -->
+                <div class="bg-navy-900 text-white rounded-2xl p-6 mb-6 shadow-md border-r-4 border-terracotta-500">
+                    <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2">השאלה העסקית הממוקדת (Specific · Answerable · Plausible)</div>
+                    <p class="text-lg md:text-xl font-medium leading-relaxed">
+                        "מבין 5 ערי בירה אירופאיות מגוונות (<span class="text-sky-300 font-bold">מדריד, אמסטרדם, ליסבון, פראג וורשה</span>), באיזו עיר, קטגוריית מטבח ורמת תמחור מתקיים השילוב האופטימלי בין ביקוש יציב, פער היצע מוכח ומבנה מחירים תומך?"
+                    </p>
+                </div>
+
+                <!-- Scope & Analytical Type Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-azulejo-100 text-azulejo-600 flex items-center justify-center shrink-0 font-bold">EDA</div>
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-base">סוג הניתוח: תיאורי (Descriptive) וחוקר (Exploratory)</h3>
+                            <p class="text-slate-600 text-sm mt-1">גיבוש המלצה והיפותזות לפיילוט. <span class="font-semibold text-navy-900">הבחנה קריטית:</span> מתאם בנתונים אינו מוכיח סיבתיות (Causal) — ולכן נדרש תיקוף שטח לפני השקעה.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0 font-bold">Scope</div>
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-base">הנחות יסוד עסקיות (Boundary Conditions)</h3>
+                            <p class="text-slate-600 text-sm mt-1">מסעדת דגל ראשונה (Flagship) בעיר בירה ב-EU, תקציב השקעה בינוני (שולל Fine Dining עתיר הון או רשת Fast Food), ויעד לתזרים רב-עונתי יציב.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Decision Traps Neutralized -->
+                <div>
+                    <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">4 מלכודות החלטה שזוהו ונוטרלו בתהליך:</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                            <div class="text-terracotta-600 font-extrabold text-sm mb-1">1. HiPPO</div>
+                            <p class="text-slate-600 text-xs leading-relaxed">נמנענו מבחירת עיר או מטבח "אהובים" מראש; הגדרנו 5 ערים מגוונות (מערב, דרום ומרכז אירופה) להשוואה כמותית אחידה.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                            <div class="text-azulejo-600 font-extrabold text-sm mb-1">2. Confirmation Bias</div>
+                            <p class="text-slate-600 text-xs leading-relaxed">בחנו במפורש גם מדדי סיכון ושחיקה (קצב עליית שכר ואינפלציית מסעדות) ולא רק מדדי ביקוש חיוביים.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                            <div class="text-indigo-600 font-extrabold text-sm mb-1">3. Survivorship Bias</div>
+                            <p class="text-slate-600 text-xs leading-relaxed">לא התבססנו על "סיפורי הצלחה" של מסעדות מישלן בלבד, אלא על מדדי מאקרו, מגמות צרכנים ומבנה השוק הכולל.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                            <div class="text-emerald-600 font-extrabold text-sm mb-1">4. Automation Bias</div>
+                            <p class="text-slate-600 text-xs leading-relaxed">עקרון <span class="font-bold">Trust but Verify</span>: כל נתון אומת מול מקור ראשוני עם URL ותאריך, ללא שימוש ב-Synthetic Data.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 3: KEY DRIVERS & DATA STRATEGY                      -->
+        <!-- ========================================================= -->
+        <section class="slide bg-slate-50 flex flex-col justify-between p-6 md:p-10 lg:p-12" data-title="מניעי ההצלחה ומיפוי פערי נתונים">
+            <div class="max-w-6xl mx-auto w-full flex-1 flex flex-col justify-center">
+                <!-- Header -->
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-azulejo-600 bg-azulejo-50 px-3 py-1 rounded-full">שלב 2 · Key Drivers & Data Strategy</span>
+                    <h2 class="text-2xl md:text-4xl font-extrabold text-navy-900 mt-2">מניעי ההצלחה ומיפוי פערי הנתונים</h2>
+                </div>
+
+                <!-- 4 Core Questions Banner (D2) -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-7">
+                    <div class="bg-navy-900 text-white rounded-xl p-3.5 text-center">
+                        <div class="text-xs text-sky-400 font-bold mb-1">שאלה 1</div>
+                        <div class="font-bold text-sm">מהי בעיית ההחלטה?</div>
+                        <div class="text-xs text-slate-300 mt-0.5">עיר + מטבח + תמחור</div>
+                    </div>
+                    <div class="bg-navy-800 text-white rounded-xl p-3.5 text-center">
+                        <div class="text-xs text-sky-400 font-bold mb-1">שאלה 2</div>
+                        <div class="font-bold text-sm">מה יש לנו?</div>
+                        <div class="text-xs text-slate-300 mt-0.5">פרופיל משקיע ו-Scope</div>
+                    </div>
+                    <div class="bg-azulejo-600 text-white rounded-xl p-3.5 text-center">
+                        <div class="text-xs text-sky-200 font-bold mb-1">שאלה 3</div>
+                        <div class="font-bold text-sm">מה חסר לנו?</div>
+                        <div class="text-xs text-sky-100 mt-0.5">ביקוש, מחירים, שכר ומגמות</div>
+                    </div>
+                    <div class="bg-terracotta-600 text-white rounded-xl p-3.5 text-center">
+                        <div class="text-xs text-amber-200 font-bold mb-1">שאלה 4</div>
+                        <div class="font-bold text-sm">היכן נמצא?</div>
+                        <div class="text-xs text-amber-100 mt-0.5">Eurostat, INE, Tastewise, Michelin</div>
+                    </div>
+                </div>
+
+                <!-- Driver Tree: 3 Columns -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Column 1: Demand -->
+                    <div class="bg-white rounded-2xl p-6 border-t-4 border-azulejo-600 shadow-sm flex flex-col">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-azulejo-50 text-azulejo-600 flex items-center justify-center font-black text-lg">1</div>
+                            <h3 class="text-lg font-extrabold text-navy-900">ביקוש וכוח קנייה</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-700 flex-1">
+                            <li class="flex items-start gap-2">
+                                <span class="text-azulejo-600 font-bold mt-0.5">●</span>
+                                <span><strong class="text-navy-900">תמ"ג מטרופוליני:</strong> עומק הכלכלה המקומית וכוח הקנייה בעיר.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-azulejo-600 font-bold mt-0.5">●</span>
+                                <span><strong class="text-navy-900">נפח תיירות (לינות שנתיות):</strong> תוספת ביקוש קשיחה של מבקרים.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-azulejo-600 font-bold mt-0.5">●</span>
+                                <span><strong class="text-navy-900">יציבות עונתית ותיירות זרה:</strong> אחוז לינות בקיץ והוצאות כרטיסי אשראי זרים במסעדות.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 2: Market Structure & Pricing -->
+                    <div class="bg-white rounded-2xl p-6 border-t-4 border-terracotta-500 shadow-sm flex flex-col">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center font-black text-lg">2</div>
+                            <h3 class="text-lg font-extrabold text-navy-900">מבנה שוק ותמחור</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-700 flex-1">
+                            <li class="flex items-start gap-2">
+                                <span class="text-terracotta-600 font-bold mt-0.5">●</span>
+                                <span><strong class="text-navy-900">מדד מחירי מסעדות (EU=100):</strong> מיקום תחרותי יחסי באירופה.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-terracotta-600 font-bold mt-0.5">●</span>
+                                <span><strong class="text-navy-900">יחס מסעדות למצרכים (Dining-to-Grocery):</strong> אינדיקטור לתמריץ הכלכלי לאכול בחוץ מול בישול בבית.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-terracotta-600 font-bold mt-0.5">●</span>
+                                <span><strong class="text-navy-900">אינפלציית מסעדות:</strong> קצב עליית מחירים ורגישות הצרכן המקומי.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Supply, Costs & Competition -->
+                    <div class="bg-white rounded-2xl p-6 border-t-4 border-emerald-600 shadow-sm flex flex-col">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black text-lg">3</div>
+                            <h3 class="text-lg font-extrabold text-navy-900">היצע, עלויות ותחרות</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-700 flex-1">
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-bold mt-0.5">●</span>
+                                <span><strong class="text-navy-900">קצב צמיחת עלות עבודה (Eurostat):</strong> לחץ שכר שעתי ושחיקת רווחיות תפעולית.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-bold mt-0.5">●</span>
+                                <span><strong class="text-navy-900">רוויית קטגוריות קיימות:</strong> פריסת מסעדות מישלן (2026) ו-TripAdvisor.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-600 font-bold mt-0.5">●</span>
+                                <span><strong class="text-navy-900">אותות ביקוש צרכני (Tastewise):</strong> צמיחת מטבחים, בריאות וארוחות אמצע שבוע.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 4: DATA ARCHITECTURE, ENRICHMENT & PREPROCESSING    -->
+        <!-- ========================================================= -->
+        <section class="slide bg-slate-50 flex flex-col justify-between p-6 md:p-10 lg:p-12" data-title="ארכיטקטורת נתונים, העשרה ו-Preprocessing">
+            <div class="max-w-6xl mx-auto w-full flex-1 flex flex-col justify-center">
+                <!-- Header -->
+                <div class="mb-5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-azulejo-600 bg-azulejo-50 px-3 py-1 rounded-full">שלבים 3–4 · Data Enrichment & Preprocessing</span>
+                    <h2 class="text-2xl md:text-4xl font-extrabold text-navy-900 mt-2">ארכיטקטורת הנתונים, העשרה וסטטיסטיקה תיאורית</h2>
+                </div>
+
+                <!-- 4 Data Source Types -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+                    <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+                        <div class="text-xs font-bold text-azulejo-600 mb-1">1. Structural Data</div>
+                        <div class="font-bold text-navy-900 text-sm mb-1">Eurostat</div>
+                        <p class="text-xs text-slate-600">מדד מחירי מסעדות ומצרכים (2025), תמ"ג מטרופוליני, וקצב עליית עלויות עבודה.</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+                        <div class="text-xs font-bold text-terracotta-600 mb-1">2. Contextual Data</div>
+                        <div class="font-bold text-navy-900 text-sm mb-1">Eurostat / INE / Banco de Portugal</div>
+                        <p class="text-xs text-slate-600">לינות תיירים בערי בירה, עונתיות והוצאות כרטיסי אשראי זרים במסעדות (€2.4B).</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+                        <div class="text-xs font-bold text-emerald-600 mb-1">3. Online & Consumer Signals</div>
+                        <div class="font-bold text-navy-900 text-sm mb-1">Tastewise 2026 & A2D World</div>
+                        <p class="text-xs text-slate-600">מגמות צריכה וחיפוש קולינרי בפורטוגל 2026 וטרנדים אירופאיים ב-Casual Dining.</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+                        <div class="text-xs font-bold text-indigo-600 mb-1">4. Platform Benchmarks</div>
+                        <div class="font-bold text-navy-900 text-sm mb-1">Michelin 2026 & Kaggle</div>
+                        <p class="text-xs text-slate-600">פריסת 53 מסעדות מישלן בפורטוגל (2026) ומאגר TripAdvisor ל-31 ערים (125,433 מסעדות).</p>
+                    </div>
+                </div>
+
+                <!-- Preprocessing & Feature Creation -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <h3 class="font-extrabold text-navy-900 text-base mb-2.5 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-azulejo-600"></span>
+                            חיבור (Join) וניקוי נתונים (Preprocessing)
+                        </h3>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li><strong>מפתח איחוד אחיד:</strong> חיבור כל המקורות לפי רמת עיר בירה / מדינה (n=5).</li>
+                            <li><strong>טיפול בערכים חסרים (Missing Values):</strong> במדד מחירי המצרכים בסופרמרקט לא הופיע נתון זהה לספרד בטבלת Navoy — סומן במפורש כ-<span class="px-1.5 py-0.5 rounded bg-slate-100 font-mono text-xs font-bold">N/A</span> ללא השלמה מלאכותית.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-navy-900 text-white rounded-2xl p-5 shadow-sm">
+                        <h3 class="font-extrabold text-amber-400 text-base mb-2.5 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                            יצירת תכונות חדשות (Feature Creation)
+                        </h3>
+                        <div class="space-y-2.5 text-sm">
+                            <div class="bg-slate-800/80 rounded-xl p-2.5 border border-slate-700">
+                                <span class="font-bold text-sky-300">Dining-to-Grocery Ratio</span> = מדד מחירי מסעדות ÷ מדד מחירי מצרכים
+                                <div class="text-xs text-slate-400 mt-0.5">ערך נמוך מ-1 מעיד שאכילה בחוץ משתלמת יחסית לבישול בבית.</div>
+                            </div>
+                            <div class="bg-slate-800/80 rounded-xl p-2.5 border border-slate-700">
+                                <span class="font-bold text-sky-300">Tourism-to-Price Ratio</span> = מיליוני לינות ÷ מדד מחירי מסעדות
+                                <div class="text-xs text-slate-400 mt-0.5">יעילות ביקוש תיירותי לכל נקודת מדד מחיר.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- One-Variable Summary Statistics (n=5) -->
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">סטטיסטיקה תיאורית חד-משתנית על 5 הערים המועמדות (One-Variable EDA, n=5):</div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="text-xs text-slate-500 font-semibold">לינות תיירים שנתיות (Eurostat 2023)</div>
+                            <div class="text-lg font-black text-navy-900 mt-1">ממוצע 18.06M · חציון 19.27M</div>
+                            <div class="text-xs text-azulejo-600 font-medium mt-0.5">טווח: 7.46M (ורשה) – 25.33M (מדריד)</div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="text-xs text-slate-500 font-semibold">מדד מחירי מסעדות (EU=100, 2025)</div>
+                            <div class="text-lg font-black text-navy-900 mt-1">ממוצע 86.68 · חציון 83.20</div>
+                            <div class="text-xs text-terracotta-600 font-medium mt-0.5">טווח: 70.0 (פראג) – 120.2 (אמסטרדם, Outlier)</div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="text-xs text-slate-500 font-semibold">תמ"ג מטרופוליני (Eurostat)</div>
+                            <div class="text-lg font-black text-navy-900 mt-1">ממוצע €162.76B · חציון €123.60B</div>
+                            <div class="text-xs text-emerald-600 font-medium mt-0.5">טווח: €93.5B (פראג) – €295.9B (מדריד)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 5: DECISION 1 - LOCATION EDA (BUBBLE CHART)         -->
+        <!-- ========================================================= -->
+        <section class="slide bg-slate-50 flex flex-col justify-between p-6 md:p-10 lg:p-12" data-title="החלטה 1: בחירת המיקום – ליסבון">
+            <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col justify-center">
+                <!-- Header -->
+                <div class="flex flex-wrap items-end justify-between gap-2 mb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-azulejo-600 bg-azulejo-50 px-3 py-1 rounded-full">שלב 5 · החלטה 1 – Location EDA</span>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-navy-900 mt-1.5">בחירת המיקום: ליסבון מנצחת ביחס ביקוש-עלות-יציבות</h2>
+                    </div>
+                    <span class="text-xs text-slate-500 bg-white px-3 py-1.5 rounded-lg border border-slate-200">גודל הבועה = תמ"ג מטרופוליני (€B) · רחף על בועה לפרטים</span>
+                </div>
+
+                <!-- Main Grid: Chart + Table & Insights -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                    <!-- Interactive Bubble Chart -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col">
+                        <div class="relative flex-1 min-h-[290px] md:min-h-[340px]">
+                            <canvas id="locationChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Compact Table + Insights -->
+                    <div class="lg:col-span-5 flex flex-col gap-3.5 justify-between">
+                        <!-- Compact Comparison Table -->
+                        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm overflow-x-auto">
+                            <table class="w-full text-xs text-right border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-500">
+                                        <th class="py-2 px-1.5 font-bold">עיר</th>
+                                        <th class="py-2 px-1.5 font-bold">לינות</th>
+                                        <th class="py-2 px-1.5 font-bold">תמ"ג</th>
+                                        <th class="py-2 px-1.5 font-bold">מחיר</th>
+                                        <th class="py-2 px-1.5 font-bold">שכר YoY</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr class="hover:bg-slate-50 transition-colors">
+                                        <td class="py-2 px-1.5 font-bold text-navy-900">מדריד</td>
+                                        <td class="py-2 px-1.5">25.33M</td>
+                                        <td class="py-2 px-1.5">€295.9B</td>
+                                        <td class="py-2 px-1.5">86.0</td>
+                                        <td class="py-2 px-1.5 text-emerald-600 font-semibold">+3.3%</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50 transition-colors">
+                                        <td class="py-2 px-1.5 font-bold text-navy-900">אמסטרדם</td>
+                                        <td class="py-2 px-1.5">21.37M</td>
+                                        <td class="py-2 px-1.5">€201.1B</td>
+                                        <td class="py-2 px-1.5 text-red-600 font-bold">120.2</td>
+                                        <td class="py-2 px-1.5">+6.2%</td>
+                                    </tr>
+                                    <tr class="bg-terracotta-50/90 border-r-4 border-terracotta-600">
+                                        <td class="py-2 px-1.5 font-black text-terracotta-600">★ ליסבון</td>
+                                        <td class="py-2 px-1.5 font-bold">19.27M</td>
+                                        <td class="py-2 px-1.5 font-bold">€123.6B</td>
+                                        <td class="py-2 px-1.5 font-bold text-emerald-700">74.0</td>
+                                        <td class="py-2 px-1.5">+9.6%</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50 transition-colors">
+                                        <td class="py-2 px-1.5 font-bold text-navy-900">פראג</td>
+                                        <td class="py-2 px-1.5">16.86M</td>
+                                        <td class="py-2 px-1.5">€93.5B</td>
+                                        <td class="py-2 px-1.5">70.0</td>
+                                        <td class="py-2 px-1.5">+6.5%</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50 transition-colors">
+                                        <td class="py-2 px-1.5 font-bold text-navy-900">ורשה</td>
+                                        <td class="py-2 px-1.5 text-slate-400">7.46M</td>
+                                        <td class="py-2 px-1.5">€99.7B</td>
+                                        <td class="py-2 px-1.5">83.2</td>
+                                        <td class="py-2 px-1.5 text-red-600 font-bold">+13.8%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Key Comparative Takeaways -->
+                        <div class="bg-navy-900 text-white rounded-2xl p-4 shadow-sm space-y-2 text-xs leading-relaxed">
+                            <div class="font-bold text-amber-400 text-sm mb-1">מדוע ליסבון מנצחת את המתחרות?</div>
+                            <p><strong class="text-sky-300">מול אמסטרדם ומדריד:</strong> אמסטרדם יקרה ב-20.2% מממוצע EU (אינפלציה +5.4%); מדריד ענקית אך רוויה ואינפלציית מסעדות +5.1%.</p>
+                            <p><strong class="text-sky-300">מול ורשה:</strong> תיירות נמוכה (7.46M), קפיצת היצע (+35% מסעדות) ולחץ שכר קיצוני (+13.8%).</p>
+                            <p><strong class="text-amber-300">מול פראג (ראש בראש):</strong> ליסבון מנצחת בתמ"ג (<span class="font-bold">+32%</span>), ביותר לינות (19.27M מול 16.86M), ב-<span class="font-bold">80.8%</span> תיירות בינלאומית, בעונתיות בשפל של 12 שנה (רק <span class="font-bold">36.4%</span> ביולי–ספט'), ובקצב הקמת עסקים גבוה מהממוצע הארצי (<span class="font-bold">+2.2 נק' אחוז</span>).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 6: DECISION 2 - CUISINE GAP ANALYSIS (H-BAR CHART)  -->
+        <!-- ========================================================= -->
+        <section class="slide bg-slate-50 flex flex-col justify-between p-6 md:p-10 lg:p-12" data-title="החלטה 2: פער המטבחים בליסבון">
+            <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col justify-center">
+                <!-- Header -->
+                <div class="mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-azulejo-600 bg-azulejo-50 px-3 py-1 rounded-full">שלב 5 · החלטה 2 – Cuisine Gap Analysis</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-navy-900 mt-1.5">פער המטבחים בליסבון: זיהוי ה-White Space הצומח</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                    <!-- Horizontal Bar Chart -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-navy-900 text-sm">צמיחת ביקוש צרכני בפורטוגל 2026 (Tastewise, % YoY)</h3>
+                            <span class="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-0.5 rounded-full">Online Consumer Signals</span>
+                        </div>
+                        <div class="relative flex-1 min-h-[280px] md:min-h-[320px]">
+                            <canvas id="cuisineChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Saturated vs White Space Panels -->
+                    <div class="lg:col-span-5 flex flex-col gap-4 justify-between">
+                        <!-- Saturated Supply -->
+                        <div class="bg-white rounded-2xl p-5 border-r-4 border-red-500 border-y border-l border-slate-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-extrabold text-red-700 text-base">היצע רווי (Red Ocean)</h3>
+                                <span class="text-xs font-bold bg-red-50 text-red-600 px-2 py-0.5 rounded">להימנע</span>
+                            </div>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li><strong>מטבח פורטוגזי מסורתי:</strong> רוויה עמוקה של טסקות מקומיות, מאכלי ים קלאסיים ובקלה בשוק הנמוך-בינוני.</li>
+                                <li><strong>יוקרה / Fine Dining:</strong> כבר <strong class="text-navy-900">53 מסעדות מישלן</strong> בפורטוגל ב-2026 (+10 כוכב אחד בשנה האחרונה), עם ריכוז צפוף בשכונת שיאדו (Chiado).</li>
+                            </ul>
+                        </div>
+
+                        <!-- White Space Opportunity -->
+                        <div class="bg-navy-900 text-white rounded-2xl p-5 border-r-4 border-emerald-400 shadow-sm flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="font-extrabold text-emerald-400 text-base">הזדמנות השוק (White Space)</h3>
+                                    <span class="text-xs font-bold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">לכבוש</span>
+                                </div>
+                                <ul class="space-y-2 text-sm text-slate-200">
+                                    <li><strong class="text-white">בריאות ואיזון (+314%):</strong> זינוק אדיר בביקוש למנות מאוזנות (Balanceada) וטריות.</li>
+                                    <li><strong class="text-white">ארוחות אמצע שבוע (+232%):</strong> צמיחה כמעט פי 3 מסופי שבוע (+83.2%) — ביקוש חזק לצהריים וערב עסקי/מקומי.</li>
+                                    <li><strong class="text-white">מטבח אסייתי (+31.5%) וקומבוצ'ה (+108.5%):</strong> פתיחות גבוהה לטעמים גלובליים ומשקאות פונקציונליים.</li>
+                                </ul>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-slate-700 flex items-center justify-between text-xs">
+                                <span class="text-slate-400">דרישת סף צרכנית (Tastewise):</span>
+                                <span class="font-bold text-amber-300">Fresh (17.86%) · Natural (17.80%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 7: DECISION 3 - PRICING STRATEGY (GROUPED BAR)      -->
+        <!-- ========================================================= -->
+        <section class="slide bg-slate-50 flex flex-col justify-between p-6 md:p-10 lg:p-12" data-title="החלטה 3: אסטרטגיית תמחור">
+            <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col justify-center">
+                <!-- Header -->
+                <div class="mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-azulejo-600 bg-azulejo-50 px-3 py-1 rounded-full">שלב 5 · החלטה 3 – Pricing & Conditional Means</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-navy-900 mt-1.5">אסטרטגיית תמחור: ההיפוך המבני של ליסבון ו-Accessible Gastronomy ($$)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                    <!-- Grouped Bar Chart -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="font-bold text-navy-900 text-sm">מדד מחירי מסעדות מול מצרכים בסופרמרקט (EU=100, Eurostat 2025)</h3>
+                            <span class="text-xs font-bold text-terracotta-600 bg-terracotta-50 px-2.5 py-0.5 rounded-full">יחס ליסבון: 0.73 (ממוצע Value Hubs: 0.755)</span>
+                        </div>
+                        <div class="relative flex-1 min-h-[270px] md:min-h-[310px]">
+                            <canvas id="pricingChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Tiers Breakdown -->
+                    <div class="lg:col-span-5 flex flex-col gap-3 justify-between">
+                        <!-- Structural Insight -->
+                        <div class="bg-azulejo-50 border border-azulejo-200 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-azulejo-600 uppercase mb-1">תובנת מפתח (Eurostat 2025)</div>
+                            <p class="text-sm text-navy-900 leading-relaxed">
+                                בפורטוגל מתקיים <strong>היפוך מבני נדיר</strong>: מצרכים בסופרמרקט יקרים מהממוצע האירופי (<strong>102.0</strong>) בעוד מסעדות זולות ב-26% (<strong>74.0</strong>) — יחס של <strong>0.73</strong> (לעומת <strong>1.21</strong> באמסטרדם). החיסכון מבישול בבית זניח → תדירות אכילה בחוץ גבוהה ויציבה.
+                            </p>
+                        </div>
+
+                        <!-- 3 Price Tiers Comparison -->
+                        <div class="space-y-2.5">
+                            <div class="bg-white rounded-xl p-3.5 border border-slate-200 flex items-start gap-3 opacity-80">
+                                <span class="px-2 py-1 rounded bg-slate-100 text-slate-600 font-black text-xs shrink-0">$</span>
+                                <div class="text-xs text-slate-600">
+                                    <strong class="text-navy-900 block text-sm">למה לא Budget?</strong>
+                                    תחרות אכזרית מול טסקות מקומיות (מרק ב-€2–3) ושחיקת שוליים תחת עליית שכר של +9.6%.
+                                </div>
+                            </div>
+
+                            <div class="bg-navy-900 text-white rounded-xl p-4 border-r-4 border-terracotta-500 shadow-md flex items-start gap-3">
+                                <span class="px-2.5 py-1 rounded bg-terracotta-600 text-white font-black text-xs shrink-0">$$ ★</span>
+                                <div class="text-xs text-slate-200">
+                                    <strong class="text-amber-400 block text-sm mb-0.5">הבחירה המנצחת: Upper-Casual (€15–18 צהריים | €25–32 ערב)</strong>
+                                    לוכד גם את <strong>€2.4B</strong> הוצאות כרטיסים זרים (מציאה איכותית לתיירים מארה"ב וצפון אירופה) וגם ביקורים חוזרים של מקומיים באמצע השבוע.
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl p-3.5 border border-slate-200 flex items-start gap-3 opacity-80">
+                                <span class="px-2 py-1 rounded bg-slate-100 text-slate-600 font-black text-xs shrink-0">$$$$</span>
+                                <div class="text-xs text-slate-600">
+                                    <strong class="text-navy-900 block text-sm">למה לא Fine Dining?</strong>
+                                    רוויית מישלן (53 מסעדות), Capex גבוה ורגישות מוגברת לתנודות תיירות.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 8: EXECUTIVE SCORECARD (FINAL CONCEPT)              -->
+        <!-- ========================================================= -->
+        <section class="slide bg-slate-50 flex flex-col justify-between p-6 md:p-10 lg:p-12" data-title="הקונספט המסכם (Executive Scorecard)">
+            <div class="max-w-6xl mx-auto w-full flex-1 flex flex-col justify-center">
+                <!-- Header -->
+                <div class="text-center mb-8">
+                    <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600 bg-terracotta-50 px-3 py-1 rounded-full">שלב 6 · Executive Scorecard</span>
+                    <h2 class="text-3xl md:text-4xl font-black text-navy-900 mt-2">ההמלצה העסקית המסכמת</h2>
+                    <p class="text-slate-600 text-base mt-1">תרגום הנתונים לתוכנית פעולה קולינרית ומיקום מדויק בליסבון</p>
+                </div>
+
+                <!-- 3 Executive Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1: Location -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-2 bg-azulejo-600"></div>
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-azulejo-50 text-azulejo-600 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div class="text-xs font-bold text-azulejo-600 uppercase tracking-wider">1. מיקום ומיקרו-מיקום</div>
+                            <h3 class="text-2xl font-black text-navy-900 mt-1 mb-3">ליסבון, פורטוגל</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                התמקדות בשכונות מעורבות עסקים-תיירות מחוץ למלכודות התיירים של אלפמה ושיאדו:
+                                <strong class="text-navy-900">Príncipe Real</strong>, <strong class="text-navy-900">Santos</strong> או ציר <strong class="text-navy-900">Avenida da Liberdade</strong>.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 text-xs text-slate-700 space-y-1">
+                            <div>• <strong>80.8%</strong> תיירות בינלאומית (כולל <strong>+5.3%</strong> מארה"ב)</div>
+                            <div>• עונתיות נמוכה: <strong>36.4%</strong> בלבד ביולי–ספט'</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Concept & Menu -->
+                    <div class="bg-navy-900 text-white rounded-3xl p-6 shadow-xl flex flex-col justify-between relative overflow-hidden transform md:-translate-y-2">
+                        <div class="absolute top-0 inset-x-0 h-2 bg-terracotta-500"></div>
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-terracotta-500/20 text-amber-400 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                            </div>
+                            <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">2. קונספט ותפריט</div>
+                            <h3 class="text-2xl font-black text-white mt-1 mb-3">אסייתי-אטלנטי מודרני</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                <strong class="text-white">"Fresh & Balanced Shared Plates"</strong> — שילוב חומרי גלם פורטוגזיים טריים (דגי אטלנטיק, ירקות עונתיים) עם טכניקות וטעמים אסייתיים, לצד קומבוצ'ה, משקאות Low-ABV ויינות מקומיים.
+                            </p>
+                        </div>
+                        <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700 text-xs text-slate-200 space-y-1">
+                            <div>• מודל היברידי (Dine-in + Delivery) בצהריים</div>
+                            <div>• רוכב על <strong>+314%</strong> בריאות ו-<strong>+232%</strong> אמצע שבוע</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Pricing & Value -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-2 bg-emerald-600"></div>
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div class="text-xs font-bold text-emerald-600 uppercase tracking-wider">3. תמחור והצעת ערך</div>
+                            <h3 class="text-2xl font-black text-navy-900 mt-1 mb-3">Upper-Casual ($$)</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                מיקום מדויק בטרנד העל של 2026 — <strong class="text-navy-900">Accessible Gastronomy</strong>: איכות קולינרית גבוהה במחיר יומיומי נגיש, המגן על השוליים מול עליית השכר.
+                            </p>
+                        </div>
+                        <div class="bg-emerald-50 rounded-xl p-3 border border-emerald-100 text-xs text-emerald-900 space-y-1 font-semibold">
+                            <div>• עסקית צהריים: <span class="text-base font-black">€15–18</span></div>
+                            <div>• ארוחת ערב (כולל משקה): <span class="text-base font-black">€25–32</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 9: LIMITATIONS, JUDGMENT & NEXT STEPS               -->
+        <!-- ========================================================= -->
+        <section class="slide bg-slate-50 flex flex-col justify-between p-6 md:p-10 lg:p-12" data-title="מגבלות, שיפוט ניהולי וצעדים הבאים">
+            <div class="max-w-6xl mx-auto w-full flex-1 flex flex-col justify-center">
+                <!-- Header -->
+                <div class="mb-5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-azulejo-600 bg-azulejo-50 px-3 py-1 rounded-full">Judgment & Validation · Prediction vs. Judgment</span>
+                    <h2 class="text-2xl md:text-4xl font-extrabold text-navy-900 mt-2">מגבלות הנתונים, שיפוט ניהולי וצעדים הבאים</h2>
+                </div>
+
+                <!-- Agrawal et al. 2022 Quote Banner -->
+                <div class="bg-navy-900 text-white rounded-2xl p-5 mb-6 flex items-center justify-between gap-4 border-r-4 border-sky-400">
+                    <div>
+                        <div class="text-xs font-bold text-sky-400 uppercase tracking-wider mb-1">עקרון הליבה מהקורס (Agrawal, Gans & Goldfarb, 2022)</div>
+                        <p class="text-base md:text-lg font-medium">
+                            "הנתונים מספקים תחזית וכיוון (<span class="text-sky-300 font-bold">Prediction</span>) — אך המנהלים אחראים על השיפוט העסקי (<span class="text-amber-400 font-bold">Judgment</span>), ניהול הסיכונים ותיקוף ההחלטה בשטח."
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Limitations -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                        <h3 class="text-lg font-extrabold text-navy-900 mb-4 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-sm font-black">!</span>
+                            מה הנתונים לא מספרים (מגבלות)
+                        </h3>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-600 font-bold">1.</span>
+                                <span><strong>רמת אגרגציה:</strong> מדדי מחירים ועלויות עבודה של Eurostat הם ברמת מדינה ולא ברמת שכונה ספציפית בליסבון (שם השכירות המסחרית גבוהה מהממוצע הארצי).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-600 font-bold">2.</span>
+                                <span><strong>פערי זמן:</strong> נתוני לינות ערי הבירה של Statbel/Eurostat הם מ-2023 (בסיס השוואה אחיד אחרון), בעוד נתוני פורטוגל והמגמות הם מ-2025–2026.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-600 font-bold">3.</span>
+                                <span><strong>היעדר דאטה פנימי:</strong> אין לנו נתוני רווחיות אמיתיים (P&L) או שיעור סגירת מסעדות (Churn) בשכונות היעד.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-600 font-bold">4.</span>
+                                <span><strong class="text-red-700">מתאם אינו סיבתיות:</strong> צמיחת חיפושים למטבח אסייתי ובריאות אינה מבטיחה לבדה הצלחה של כל מסעדה בקטגוריה.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Next Steps (Causal Validation) -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-navy-900 mb-4 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-black">✓</span>
+                                תוכנית תיקוף לפני השקעה (Causal Validation)
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <div class="font-bold text-azulejo-600 text-sm mb-1">צעד 1 · בדיקת מיקרו-מיקום ונדל"ן</div>
+                                    <p class="text-sm text-slate-700">סקר שכירויות מסחריות, תנועת הולכי רגל (Foot Traffic) ומיפוי מתחרים ישירים בשכונות <strong>Príncipe Real</strong> ו-<strong>Santos</strong>.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                                    <div class="font-bold text-emerald-800 text-sm mb-1">צעד 2 · פיילוט פופ-אפ / Time Out Market (6–8 שבועות)</div>
+                                    <p class="text-sm text-slate-700">הרצת דוכן או Pop-up קצר לבדיקה <strong>סיבתית</strong> של נכונות לשלם (Willingness to Pay), תמחור מנות וזמני הכנה — לפני התחייבות ל-Capex מלא וחוזה שכירות ארוך טווח.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 10: AI-USE TRANSPARENCY & VERIFIED SOURCES          -->
+        <!-- ========================================================= -->
+        <section class="slide bg-slate-50 flex flex-col justify-between p-6 md:p-10 lg:p-12" data-title="שקיפות AI ומקורות מאומתים">
+            <div class="max-w-6xl mx-auto w-full flex-1 flex flex-col justify-center">
+                <!-- Header -->
+                <div class="mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-azulejo-600 bg-azulejo-50 px-3 py-1 rounded-full">חובת סילבוס · Trust but Verify</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-navy-900 mt-1.5">שקיפות שימוש ב-AI ומאגר מקורות מאומתים</h2>
+                </div>
+
+                <!-- AI-Use Paragraph Box -->
+                <div class="bg-navy-900 text-white rounded-2xl p-5 mb-5 shadow-md border-r-4 border-terracotta-500">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-extrabold text-amber-400 text-base">פסקת AI-Use (שקיפות מלאה לפי דרישת הקורס)</h3>
+                        <span class="text-xs bg-slate-800 text-sky-300 px-2.5 py-1 rounded-full border border-slate-700">Gemini · Assistant & Analyst</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed text-slate-200">
+                        <div>
+                            <strong class="text-white block mb-1">כלים ותפקיד:</strong>
+                            נעשה שימוש ב-Gemini כשותף אנליטי (Assistant & Analyst) למיפוי מקורות ראשוניים, איחוד טבלאות, חישוב מדדים תיאוריים ובניית המצגת.
+                        </div>
+                        <div>
+                            <strong class="text-white block mb-1">איסור נתונים סינתטיים:</strong>
+                            לא נעשה שימוש ב-Synthetic Data או במספרים מ"זיכרון" המודל. ערכים חסרים (כמו מצרכים בספרד) סומנו במפורש כ-N/A.
+                        </div>
+                        <div>
+                            <strong class="text-white block mb-1">אימות (Trust but Verify):</strong>
+                            כל נתון כמותי אומת מול קישור ראשוני ותאריך פרסום מתועד, וכל החישובים (ממוצעים, חציונים ויחסים) נבדקו חשבונית למניעת Automation Bias.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verified Sources Grid -->
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">מקורות נתונים ראשוניים ומאומתים (לחיץ – נפתח בלשונית חדשה):</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                        <a href="https://rankcomet.com/restaurant-hotel-prices/" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-azulejo-50 border border-slate-200 transition-colors flex flex-col">
+                            <span class="font-bold text-azulejo-600">Eurostat – Restaurant Price Index 2025</span>
+                            <span class="text-slate-500">Structural · דצמבר 2026</span>
+                        </a>
+                        <a href="https://navoy.io/blog/food-budget-per-day-europe-2026" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-azulejo-50 border border-slate-200 transition-colors flex flex-col">
+                            <span class="font-bold text-azulejo-600">Eurostat – Eating Out vs. Groceries & Inflation</span>
+                            <span class="text-slate-500">Structural · ספטמבר 2026</span>
+                        </a>
+                        <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Urban-rural_Europe_-_economic_activity_in_capital_cities_and_metropolitan_regions" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-azulejo-50 border border-slate-200 transition-colors flex flex-col">
+                            <span class="font-bold text-azulejo-600">Eurostat – Capital Cities & Metro GDP</span>
+                            <span class="text-slate-500">Structural · Eurostat Series</span>
+                        </a>
+                        <a href="https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-19032025-bp" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-azulejo-50 border border-slate-200 transition-colors flex flex-col">
+                            <span class="font-bold text-azulejo-600">Eurostat – Hourly Labour Cost Growth</span>
+                            <span class="text-slate-500">Structural · מרץ 2025 / 2026</span>
+                        </a>
+                        <a href="https://statbel.fgov.be/en/news/just-over-7-million-overnight-stays-brussels-2023" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-azulejo-50 border border-slate-200 transition-colors flex flex-col">
+                            <span class="font-bold text-azulejo-600">Statbel / Eurostat – EU Capitals Overnight Stays</span>
+                            <span class="text-slate-500">Contextual · אוגוסט 2024</span>
+                        </a>
+                        <a href="https://ec.europa.eu/eurostat/web/products-euro-news/w/ddn-20261016-1" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-azulejo-50 border border-slate-200 transition-colors flex flex-col">
+                            <span class="font-bold text-azulejo-600">Eurostat – EU Tourism Record 2025 (3.1B)</span>
+                            <span class="text-slate-500">Contextual · אוקטובר 2026</span>
+                        </a>
+                        <a href="https://www.theportugalguides.com/practical/tourism-statistics-portugal/" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-azulejo-50 border border-slate-200 transition-colors flex flex-col">
+                            <span class="font-bold text-azulejo-600">INE & Banco de Portugal – Tourism & Seasonality</span>
+                            <span class="text-slate-500">Contextual · דצמבר 2026</span>
+                        </a>
+                        <a href="https://portugaltriplanner.me/insights/portugal-gastronomy-tourism" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-azulejo-50 border border-slate-200 transition-colors flex flex-col">
+                            <span class="font-bold text-azulejo-600">Portugal Gastronomy – Foreign Card Spend (€2.4B)</span>
+                            <span class="text-slate-500">Contextual · אוקטובר 2026</span>
+                        </a>
+                        <a href="https://tastewise.io/blog/portugal-food-trends" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-azulejo-50 border border-slate-200 transition-colors flex flex-col">
+                            <span class="font-bold text-azulejo-600">Tastewise – Portugal Food Trends 2026</span>
+                            <span class="text-slate-500">Online / Consumer · יוני 2026</span>
+                        </a>
+                        <a href="https://www.michelin.com/en/publications/products-and-services/one-new-two-star-restaurant-shines-in-the-michelin-guide-portugal-2026" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-azulejo-50 border border-slate-200 transition-colors flex flex-col">
+                            <span class="font-bold text-azulejo-600">MICHELIN Guide Portugal 2026 (53 Restaurants)</span>
+                            <span class="text-slate-500">Platform / Supply · מרץ 2026</span>
+                        </a>
+                        <a href="https://www.a2dworld.com/business-innovation/european-restaurant-trends-2026/" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-azulejo-50 border border-slate-200 transition-colors flex flex-col">
+                            <span class="font-bold text-azulejo-600">A2D World & TGP – European Dining Trends 2026</span>
+                            <span class="text-slate-500">Industry · 2026</span>
+                        </a>
+                        <a href="https://www.kaggle.com/datasets/damienbeneschi/krakow-ta-restaurans-data-raw/code" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-50 hover:bg-azulejo-50 border border-slate-200 transition-colors flex flex-col">
+                            <span class="font-bold text-azulejo-600">Kaggle TripAdvisor 31 Euro-Cities & PolandWeekly</span>
+                            <span class="text-slate-500">Platform Benchmark · 2025</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <footer class="bg-white border-t border-slate-200 px-4 md:px-8 py-3 flex items-center justify-between z-40 shrink-0 shadow-sm">
+        <!-- Right Side (RTL Start): Prev / Next Buttons -->
+        <div class="flex items-center gap-2">
+            <button id="prevBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-semibold text-sm transition-colors flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                <span>הקודם</span>
+            </button>
+            <button id="nextBtn" class="px-4 py-2 rounded-xl bg-azulejo-600 hover:bg-azulejo-500 text-white font-semibold text-sm transition-colors flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm">
+                <span>הבא</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+        </div>
+
+        <!-- Center: Slide Indicator -->
+        <div class="flex items-center gap-3">
+            <span id="slideCounter" class="text-sm font-extrabold text-navy-900 bg-slate-100 px-3 py-1 rounded-lg">1 / 10</span>
+            <span id="slideTitleDisplay" class="hidden md:inline-block text-xs font-medium text-slate-500">שער ושורה תחתונה</span>
+        </div>
+
+        <!-- Left Side (RTL End): Overview & Fullscreen -->
+        <div class="flex items-center gap-2">
+            <button id="overviewBtn" class="p-2 md:px-3 md:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-semibold transition-colors flex items-center gap-1.5" title="תפריט שקפים">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                <span class="hidden sm:inline">שקפים</span>
+            </button>
+            <button id="fullscreenBtn" class="p-2 md:px-3 md:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-semibold transition-colors flex items-center gap-1.5" title="מצב מסך מלא">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                <span class="hidden sm:inline">מסך מלא</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Slide Overview Modal -->
+    <div id="overviewModal" class="fixed inset-0 bg-navy-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-navy-900">ניווט מהיר בין שקפי המצגת</h3>
+                <button id="closeOverviewBtn" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="overviewGrid" class="p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 overflow-y-auto">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic & Chart.js Initialization -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = Array.from(document.querySelectorAll('.slide'));
+            const totalSlides = slides.length;
+            let currentSlide = 0;
+
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideCounter = document.getElementById('slideCounter');
+            const slideTitleDisplay = document.getElementById('slideTitleDisplay');
+            const progressBar = document.getElementById('progressBar');
+            const overviewBtn = document.getElementById('overviewBtn');
+            const overviewModal = document.getElementById('overviewModal');
+            const closeOverviewBtn = document.getElementById('closeOverviewBtn');
+            const overviewGrid = document.getElementById('overviewGrid');
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+            // Configure Chart.js Global Defaults for Hebrew/RTL
+            Chart.defaults.font.family = "'Heebo', sans-serif";
+            Chart.defaults.color = '#334155';
+
+            // Track chart instances
+            let chartsInitialized = false;
+            let locationChart, cuisineChart, pricingChart;
+
+            function initCharts() {
+                if (chartsInitialized) return;
+                chartsInitialized = true;
+
+                // ---------------------------------------------------------
+                // CHART 1: SLIDE 5 - LOCATION BUBBLE/SCATTER PLOT
+                // ---------------------------------------------------------
+                const ctxLoc = document.getElementById('locationChart').getContext('2d');
+                locationChart = new Chart(ctxLoc, {
+                    type: 'bubble',
+                    data: {
+                        datasets: [
+                            {
+                                label: 'ליסבון ★ (נבחרה)',
+                                data: [{ x: 74.0, y: 19.27, r: 19, gdp: '€123.6B', ratio: '0.73', inflation: '+4.2%' }],
+                                backgroundColor: 'rgba(234, 88, 12, 0.85)',
+                                borderColor: '#9A3412',
+                                borderWidth: 3,
+                                hoverRadius: 22
+                            },
+                            {
+                                label: 'מדריד',
+                                data: [{ x: 86.0, y: 25.33, r: 28, gdp: '€295.9B', ratio: 'N/A', inflation: '+5.1%' }],
+                                backgroundColor: 'rgba(29, 78, 216, 0.65)',
+                                borderColor: '#1E40AF',
+                                borderWidth: 2
+                            },
+                            {
+                                label: 'אמסטרדם (Outlier יקר)',
+                                data: [{ x: 120.2, y: 21.37, r: 23, gdp: '€201.1B', ratio: '1.21', inflation: '+5.4%' }],
+                                backgroundColor: 'rgba(220, 38, 38, 0.65)',
+                                borderColor: '#991B1B',
+                                borderWidth: 2
+                            },
+                            {
+                                label: 'פראג',
+                                data: [{ x: 70.0, y: 16.86, r: 15, gdp: '€93.5B', ratio: '0.78', inflation: '+4.6%' }],
+                                backgroundColor: 'rgba(2, 132, 199, 0.65)',
+                                borderColor: '#075985',
+                                borderWidth: 2
+                            },
+                            {
+                                label: 'ורשה',
+                                data: [{ x: 83.2, y: 7.46, r: 16, gdp: '€99.7B', ratio: '0.93', inflation: 'N/A' }],
+                                backgroundColor: 'rgba(100, 116, 139, 0.65)',
+                                borderColor: '#334155',
+                                borderWidth: 2
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                rtl: true,
+                                labels: { usePointStyle: true, padding: 14, font: { size: 12, weight: '600' } }
+                            },
+                            tooltip: {
+                                rtl: true,
+                                backgroundColor: '#0F172A',
+                                padding: 12,
+                                cornerRadius: 10,
+                                callbacks: {
+                                    label: function(ctx) {
+                                        const d = ctx.raw;
+                                        return [
+                                            `${ctx.dataset.label}`,
+                                            `מדד מחירי מסעדות: ${d.x} (EU=100)`,
+                                            `לינות תיירים: ${d.y}M`,
+                                            `תמ"ג מטרופוליני: ${d.gdp}`,
+                                            `יחס מסעדות/מצרכים: ${d.ratio}`
+                                        ];
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                title: { display: true, text: 'מדד מחירי מסעדות (EU=100, Eurostat 2025) ← זול יותר', font: { weight: 'bold', size: 12 } },
+                                min: 60,
+                                max: 132,
+                                grid: { color: '#F1F5F9' }
+                            },
+                            y: {
+                                title: { display: true, text: 'לינות תיירים שנתיות (מיליונים, Eurostat)', font: { weight: 'bold', size: 12 } },
+                                min: 3,
+                                max: 30,
+                                grid: { color: '#F1F5F9' }
+                            }
+                        }
+                    }
+                });
+
+                // ---------------------------------------------------------
+                // CHART 2: SLIDE 6 - CUISINE TRENDS (HORIZONTAL BAR)
+                // ---------------------------------------------------------
+                const ctxCuisine = document.getElementById('cuisineChart').getContext('2d');
+                cuisineChart = new Chart(ctxCuisine, {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            'מזון מאוזן ובריא (Balanceada)',
+                            'ארוחות אמצע שבוע (Weekday)',
+                            'קומבוצ\'ה ומשקאות פונקציונליים',
+                            'ארוחות סוף שבוע (Weekend)',
+                            'מטבח הודי',
+                            'מטבח אסייתי'
+                        ],
+                        datasets: [{
+                            label: 'צמיחה שנתית בביקוש (%)',
+                            data: [314, 232, 108.5, 83.2, 39.4, 31.5],
+                            backgroundColor: [
+                                '#EA580C',
+                                '#1D4ED8',
+                                '#0284C7',
+                                '#94A3B8',
+                                '#64748B',
+                                '#10B981'
+                            ],
+                            borderRadius: 8,
+                            barPercentage: 0.68
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                rtl: true,
+                                backgroundColor: '#0F172A',
+                                padding: 10,
+                                cornerRadius: 8,
+                                callbacks: {
+                                    label: (ctx) => `צמיחה שנתית: +${ctx.raw}%`
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                max: 350,
+                                title: { display: true, text: 'שיעור צמיחה שנתי (% YoY)', font: { weight: 'bold', size: 12 } },
+                                grid: { color: '#F1F5F9' },
+                                ticks: { callback: (val) => `+${val}%` }
+                            },
+                            y: {
+                                grid: { display: false },
+                                ticks: { font: { size: 12, weight: '600' } }
+                            }
+                        }
+                    }
+                });
+
+                // ---------------------------------------------------------
+                // CHART 3: SLIDE 7 - PRICING GROUPED BAR CHART
+                // ---------------------------------------------------------
+                const ctxPricing = document.getElementById('pricingChart').getContext('2d');
+                pricingChart = new Chart(ctxPricing, {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            'פורטוגל / ליסבון (יחס 0.73 ★)',
+                            'צ\'כיה / פראג (יחס 0.78)',
+                            'פולין / ורשה (יחס 0.93)',
+                            'הולנד / אמסטרדם (יחס 1.21)'
+                        ],
+                        datasets: [
+                            {
+                                label: 'מדד מחירי מסעדות (EU=100)',
+                                data: [74.0, 70.0, 83.2, 120.2],
+                                backgroundColor: ['#EA580C', '#0284C7', '#0284C7', '#DC2626'],
+                                borderRadius: 6
+                            },
+                            {
+                                label: 'מדד מחירי מצרכים בסופרמרקט (EU=100)',
+                                data: [102.0, 89.8, 89.5, 99.4],
+                                backgroundColor: '#CBD5E1',
+                                borderColor: '#64748B',
+                                borderWidth: 1,
+                                borderRadius: 6
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                rtl: true,
+                                labels: { font: { size: 12, weight: '600' }, padding: 14 }
+                            },
+                            tooltip: {
+                                rtl: true,
+                                backgroundColor: '#0F172A',
+                                padding: 10,
+                                cornerRadius: 8
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 135,
+                                title: { display: true, text: 'מדד מחירים (ממוצע האיחוד האירופי = 100)', font: { weight: 'bold', size: 12 } },
+                                grid: { color: '#F1F5F9' }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { size: 11, weight: '700' } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Update UI for current slide
+            function updateSlide(index) {
+                if (index < 0 || index >= totalSlides) return;
+                currentSlide = index;
+
+                slides.forEach((slide, i) => {
+                    if (i === currentSlide) {
+                        slide.classList.add('active');
+                        slide.scrollTop = 0;
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+
+                // Initialize charts lazily or resize on chart slides
+                if (currentSlide >= 4 && currentSlide <= 6) {
+                    initCharts();
+                    setTimeout(() => {
+                        if (locationChart) locationChart.resize();
+                        if (cuisineChart) cuisineChart.resize();
+                        if (pricingChart) pricingChart.resize();
+                    }, 100);
+                }
+
+                // Update controls
+                slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+                slideTitleDisplay.textContent = slides[currentSlide].getAttribute('data-title') || '';
+                progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === totalSlides - 1;
+            }
+
+            // Populate Overview Modal
+            function buildOverview() {
+                overviewGrid.innerHTML = '';
+                slides.forEach((slide, i) => {
+                    const title = slide.getAttribute('data-title');
+                    const btn = document.createElement('button');
+                    btn.className = `text-right p-4 rounded-2xl border transition-all flex items-start gap-3 ${
+                        i === currentSlide 
+                        ? 'bg-azulejo-50 border-azulejo-500 ring-2 ring-azulejo-500/20' 
+                        : 'bg-slate-50 border-slate-200 hover:bg-slate-100'
+                    }`;
+                    btn.innerHTML = `
+                        <span class="w-7 h-7 rounded-lg ${i === currentSlide ? 'bg-azulejo-600 text-white' : 'bg-slate-200 text-navy-900'} flex items-center justify-center font-bold text-xs shrink-0">${i + 1}</span>
+                        <span class="font-bold text-sm text-navy-900 leading-snug">${title}</span>
+                    `;
+                    btn.addEventListener('click', () => {
+                        updateSlide(i);
+                        closeOverview();
+                    });
+                    overviewGrid.appendChild(btn);
+                });
+            }
+
+            function openOverview() {
+                buildOverview();
+                overviewModal.classList.remove('hidden');
+                overviewModal.classList.add('flex');
+            }
+
+            function closeOverview() {
+                overviewModal.classList.add('hidden');
+                overviewModal.classList.remove('flex');
+            }
+
+            // Button Event Listeners
+            prevBtn.addEventListener('click', () => updateSlide(currentSlide - 1));
+            nextBtn.addEventListener('click', () => updateSlide(currentSlide + 1));
+            overviewBtn.addEventListener('click', openOverview);
+            closeOverviewBtn.addEventListener('click', closeOverview);
+            overviewModal.addEventListener('click', (e) => {
+                if (e.target === overviewModal) closeOverview();
+            });
+
+            // Fullscreen Toggle
+            fullscreenBtn.addEventListener('click', () => {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                } else {
+                    document.exitFullscreen().catch(() => {});
+                }
+            });
+
+            // Keyboard Navigation (RTL-friendly: Left Arrow / Space = Next, Right Arrow = Prev)
+            document.addEventListener('keydown', (e) => {
+                if (!overviewModal.classList.contains('hidden')) {
+                    if (e.key === 'Escape') closeOverview();
+                    return;
+                }
+                if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown') {
+                    e.preventDefault();
+                    updateSlide(currentSlide + 1);
+                } else if (e.key === 'ArrowRight' || e.key === 'PageUp') {
+                    e.preventDefault();
+                    updateSlide(currentSlide - 1);
+                }
+            });
+
+            // Touch Swipe Support
+            let touchStartX = 0;
+            const stage = document.getElementById('stage');
+            stage.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            stage.addEventListener('touchend', (e) => {
+                const touchEndX = e.changedTouches[0].screenX;
+                const diff = touchEndX - touchStartX;
+                if (Math.abs(diff) > 50) {
+                    // In RTL: swipe right -> next, swipe left -> prev
+                    if (diff > 0) updateSlide(currentSlide + 1);
+                    else updateSlide(currentSlide - 1);
+                }
+            }, { passive: true });
+
+            // Initialize first slide & pre-init charts
+            updateSlide(0);
+            initCharts();
+        });
+    </script>
+</body>
+</html>
